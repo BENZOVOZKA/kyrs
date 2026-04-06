@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Киноман</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /*ТЁМНАЯ ТЕМА*/
+        body.dark {
+            background: #0a0c0f;
+            color: #e5e7eb;
+        }
+
+        body.dark .header {
+            background: #13161c;
+            border-bottom: 1px solid #2a2f3a;
+            background: rgba(19, 22, 28, 0.95);
+        }
+
+        body.dark .nav-link {
+            color: #9ca3af;
+        }
+
+        body.dark .nav-link:hover {
+            color: #ff6b6b;
+        }
+
+        body.dark .nav-link.active {
+            border-bottom-color: #ff6b6b;
+            color: #fff;
+        }
+
+        body.dark .user-info {
+            background: #1e232b;
+            border: 1px solid #2f3540;
+        }
+
+        body.dark .user-name {
+            color: #fff;
+        }
+
+        body.dark .user-role {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+        }
+
+        body.dark .city-selector {
+            color: #9ca3af;
+            background: #1e232b;
+            border: 1px solid #2f3540;
+        }
+
+        body.dark .date-selector {
+            background: #13161c;
+            border: 1px solid #2a2f3a;
+        }
+
+        body.dark .date-btn {
+            color: #9ca3af;
+        }
+
+        body.dark .date-btn.active {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        body.dark .hall-filter {
+            background: #13161c;
+            border: 1px solid #2f3540;
+            color: #9ca3af;
+        }
+
+        body.dark .hall-filter:hover {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            color: #fff;
+        }
+
+        body.dark .hall-filter.active {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        body.dark .movie-card {
+            background: #13161c;
+            border: 1px solid #2a2f3a;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        body.dark .movie-card:hover {
+            border-color: #ff6b6b;
+            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.15);
+        }
+
+        body.dark .movie-poster {
+            background: #1e232b;
+        }
+
+        body.dark .movie-title {
+            color: #fff;
+        }
+
+        body.dark .movie-meta {
+            color: #9ca3af;
+        }
+
+        body.dark .time-btn {
+            background: #1a1f27;
+            border: 1px solid #2f3540;
+            color: #e5e7eb;
+        }
+
+        body.dark .time-btn .price {
+            color: #ff6b6b;
+        }
+
+        body.dark .hall-label {
+            color: #d1d5db;
+            background: #1a1f27;
+        }
+
+        body.dark .no-sessions {
+            color: #6b7280;
+            background: #1a1f27;
+        }
+
+        body.dark .auth-content,
+        body.dark .modal-content {
+            background: #13161c;
+            border: 1px solid #2f3540;
+        }
+
+        body.dark .auth-input,
+        body.dark .input-field {
+            background: #1a1f27;
+            border: 2px solid #2f3540;
+            color: #fff;
+        }
+
+        body.dark .auth-input:focus,
+        body.dark .input-field:focus {
+            border-color: #ff6b6b;
+        }
+
+        body.dark .booking-panel {
+            background: #1a1f27;
+            border: 1px solid #2f3540;
+        }
+
+        body.dark .selected-info {
+            color: #9ca3af;
+        }
+
+        body.dark .total-price {
+            color: #fff;
+        }
+
+        body.dark .seat {
+            border: 2px solid #3a4050;
+            background: #1e232b;
+            color: #e5e7eb;
+        }
+
+        body.dark .seat.booked {
+            background: #2a2f3a;
+            border-color: #3a4050;
+            color: #6b7280;
+        }
+
+        body.dark .seat.selected {
+            background: #ff6b6b;
+            border-color: #ff6b6b;
+            color: white;
+        }
+
+        body.dark .footer {
+            border-top: 1px solid #2a2f3a;
+            background: #0f1117;
+            color: #6b7280;
+        }
+
+        body.dark .admin-panel {
+            background: #13161c;
+            border: 1px solid #2a2f3a;
+        }
+
+        body.dark .admin-title {
+            color: #fff;
+        }
+
+        body.dark .admin-films-item,
+        body.dark .admin-sessions-item {
+            border-bottom: 1px solid #2a2f3a;
+            color: #9ca3af;
+        }
+
+        body.dark .admin-films-item:hover,
+        body.dark .admin-sessions-item:hover {
+            background: #1a1f27;
+        }
+
+        body.dark .breadcrumbs {
+            color: #6b7280;
+        }
+
+        body.dark .breadcrumbs span:last-child {
+            color: #e5e7eb;
+        }
+
+        body.dark .date-title {
+            background: linear-gradient(135deg, #fff, #e5e7eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.dark .screen {
+            background: #1e232b;
+            border: 1px solid #2f3540;
+            color: #9ca3af;
+        }
+
+        /* ========== СВЕТЛАЯ ТЕМА ========== */
+        body.light {
+            background: #f5f7fa;
+            color: #1f2937;
+        }
+
+        body.light .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        body.light .logo span {
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.light .nav-link {
+            color: #6b7280;
+        }
+
+        body.light .nav-link:hover {
+            color: #ff6b6b;
+        }
+
+        body.light .nav-link.active {
+            border-bottom-color: #ff6b6b;
+            color: #1f2937;
+        }
+
+        body.light .user-info {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+        }
+
+        body.light .user-name {
+            color: #1f2937;
+        }
+
+        body.light .user-role {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+        }
+
+        body.light .city-selector {
+            color: #6b7280;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+        }
+
+        body.light .date-selector {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+
+        body.light .date-btn {
+            color: #6b7280;
+        }
+
+        body.light .date-btn.active {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        body.light .hall-filter {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+        }
+
+        body.light .hall-filter:hover {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.05);
+            color: #ff6b6b;
+        }
+
+        body.light .hall-filter.active {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+
+        body.light .movie-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        body.light .movie-card:hover {
+            border-color: #ff6b6b;
+            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.1);
+        }
+
+        body.light .movie-poster {
+            background: #f3f4f6;
+        }
+
+        body.light .movie-title {
+            color: #1f2937;
+        }
+
+        body.light .movie-meta {
+            color: #6b7280;
+        }
+
+        body.light .time-btn {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            color: #374151;
+        }
+
+        body.light .time-btn .price {
+            color: #ff6b6b;
+        }
+
+        body.light .hall-label {
+            color: #4b5563;
+            background: #f3f4f6;
+        }
+
+        body.light .no-sessions {
+            color: #9ca3af;
+            background: #ffffff;
+        }
+
+        body.light .auth-content,
+        body.light .modal-content {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+
+        body.light .auth-input,
+        body.light .input-field {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            color: #1f2937;
+        }
+
+        body.light .auth-input:focus,
+        body.light .input-field:focus {
+            border-color: #ff6b6b;
+        }
+
+        body.light .auth-input::placeholder,
+        body.light .input-field::placeholder {
+            color: #9ca3af;
+        }
+
+        body.light .booking-panel {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+        }
+
+        body.light .selected-info {
+            color: #6b7280;
+        }
+
+        body.light .total-price {
+            color: #1f2937;
+        }
+
+        body.light .seat {
+            border: 2px solid #d1d5db;
+            background: #ffffff;
+            color: #374151;
+        }
+
+        body.light .seat.booked {
+            background: #f3f4f6;
+            border-color: #e5e7eb;
+            color: #9ca3af;
+        }
+
+        body.light .seat.selected {
+            background: #ff6b6b;
+            border-color: #ff6b6b;
+            color: white;
+        }
+
+        body.light .seat.vip {
+            background: #fff3e0;
+            border-color: #ffc107;
+        }
+
+        body.light .footer {
+            border-top: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #9ca3af;
+        }
+
+        body.light .admin-panel {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+
+        body.light .admin-title {
+            color: #1f2937;
+        }
+
+        body.light .admin-films-item,
+        body.light .admin-sessions-item {
+            border-bottom: 1px solid #e5e7eb;
+            color: #4b5563;
+        }
+
+        body.light .admin-films-item:hover,
+        body.light .admin-sessions-item:hover {
+            background: #f9fafb;
+        }
+
+        body.light .breadcrumbs {
+            color: #9ca3af;
+        }
+
+        body.light .breadcrumbs span:last-child {
+            color: #374151;
+        }
+
+        body.light .date-title {
+            background: linear-gradient(135deg, #1f2937, #4b5563);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.light .screen {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+        }
+
+        body.light .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        body.light .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        body.light .modal-close {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+        }
+
+        body.light .modal-close:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        body.light .logout-btn {
+            background: transparent;
+            color: #6b7280;
+            border: 1px solid #e5e7eb;
+        }
+
+        body.light .logout-btn:hover {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        /* Общие стили (не зависят от темы) */
+        .header {
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: #ff6b6b;
+            font-size: 28px;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 107, 0.5));
+        }
+
+        .logo span {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px 8px 12px;
+            border-radius: 40px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ff6b6b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .user-role {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 40px;
+        }
+
+        .login-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-btn:hover {
+            background: #ff4757;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .city-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 40px;
+        }
+
+        .city-selector i {
+            color: #ff6b6b;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 40px;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .date-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .date-title {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .date-selector {
+            display: flex;
+            gap: 12px;
+            padding: 6px;
+            border-radius: 40px;
+        }
+
+        .date-btn {
+            padding: 10px 24px;
+            border-radius: 40px;
+            background: transparent;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .hall-filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .hall-filter {
+            border-radius: 40px;
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .movie-card {
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 570px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .movie-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .movie-card:hover .movie-poster img {
+            transform: scale(1.05);
+        }
+
+        .movie-rating {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            color: #ffd700;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid #ffd700;
+        }
+
+        .movie-info {
+            padding: 20px;
+        }
+
+        .movie-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .movie-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .movie-meta i {
+            margin-right: 6px;
+            color: #ff6b6b;
+        }
+
+        .time-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .time-btn {
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 auto;
+        }
+
+        .time-btn:hover {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .time-btn .price {
+            font-weight: 700;
+        }
+
+        .time-btn .free {
+            font-size: 11px;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 4px 8px;
+            border-radius: 40px;
+        }
+
+        .hall-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 12px 0 8px;
+            padding: 6px 12px;
+            border-radius: 40px;
+            width: fit-content;
+        }
+
+        .hall-label i {
+            color: #ff6b6b;
+        }
+
+        .no-sessions {
+            font-size: 14px;
+            padding: 40px;
+            text-align: center;
+            border-radius: 24px;
+            grid-column: 1/-1;
+        }
+
+        /* Модальные окна */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-content {
+            border-radius: 32px;
+            width: 90%;
+            max-width: 450px;
+            padding: 36px;
+            position: relative;
+        }
+
+        .auth-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 20px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #2f3540;
+            padding-bottom: 16px;
+        }
+
+        .auth-tab {
+            font-size: 18px;
+            font-weight: 600;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .auth-tab.active {
+            color: #ff6b6b;
+            border-bottom-color: #ff6b6b;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .auth-input {
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-size: 15px;
+            width: 100%;
+            margin-bottom: 16px;
+            transition: 0.1s;
+        }
+
+        .auth-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .auth-btn:hover {
+            background: #ff4757;
+        }
+
+        .auth-hint {
+            font-size: 13px;
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #2f3540;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            border-radius: 32px;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 36px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.1s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .screen {
+            padding: 12px 420px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 8px;
+            margin-bottom: 48px;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .seats-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            overflow-x: auto;
+            padding: 8px;
+            align-items: center;
+        }
+
+        .seat-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .row-label {
+            width: 60px;
+            font-weight: 600;
+            text-align: right;
+            padding-right: 16px;
+        }
+
+        .seat {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px 12px 8px 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            position: relative;
+        }
+
+        .seat:hover:not(.booked) {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            transform: scale(1.05);
+        }
+
+        .seat.booked {
+            cursor: not-allowed;
+            text-decoration: none;
+            opacity: 0.7;
+        }
+
+        .seat.booked::after {
+            content: "✕";
+            position: absolute;
+            font-size: 18px;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        .booking-panel {
+            border-radius: 24px;
+            padding: 24px;
+            margin-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booking-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .selected-info {
+            font-size: 16px;
+        }
+
+        .total-price {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .total-price span {
+            font-size: 16px;
+            font-weight: 400;
+            margin-left: 8px;
+        }
+
+        .btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 16px -4px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn:hover {
+            background: #ff4757;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #4b5563;
+            box-shadow: none;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .btn-small {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-small:hover {
+            background: #ff4757;
+        }
+
+        .footer {
+            padding: 32px 40px;
+            margin-top: 48px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .admin-section {
+            margin-top: 48px;
+            border-top: 2px solid #ff6b6b;
+            padding-top: 32px;
+        }
+
+        .admin-panel {
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .admin-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .input-field {
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-size: 15px;
+            width: 100%;
+            margin-bottom: 16px;
+            transition: 0.1s;
+        }
+
+        .btn-secondary {
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .admin-films-item, .admin-sessions-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification.success {
+            background: #10b981;
+        }
+
+        .notification.error {
+            background: #ef4444;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        body.dark .theme-toggle {
+            color: #ffd966;
+        }
+
+        body.light .theme-toggle {
+            color: #ff6b6b;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="dark">
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 48px;">
+            <div class="logo">
+                <i class="fas fa-clapperboard"></i>
+                <span>Киноман</span>
+            </div>
+            <div class="nav-links">
+                <div class="nav-link active" data-section="afisha">Афиша</div>
+                <div class="nav-link" id="admin-nav-link" data-section="admin" style="display: none;">Управление</div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div class="city-selector">
+                <i class="fas fa-map-pin"></i>
+                Челябинск   
+            </div>
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+            </button>
+            <div class="user-menu" id="user-menu">
+                <!-- Динамически заполняется -->
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Афиша -->
+        <div id="section-afisha" class="section active">
+            <div class="breadcrumbs">
+                <span>Главная</span>
+                <span><i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                <span>Кино</span>
+                <span><i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                <span>Афиша</span>
+            </div>
+
+            <div class="date-navigation">
+                <h1 class="date-title" id="current-date-title">Сегодня</h1>
+                <div class="date-selector" id="date-selector"></div>
+            </div>
+
+            <div class="hall-filters" id="hall-filters"></div>
+
+            <div id="afisha-movies-grid" class="movies-grid">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Загрузка афиши...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Админка (видна только админу) -->
+        <div id="section-admin" class="section">
+            <div class="breadcrumbs">
+                <span>Главная</span>
+                <span><i class="fas fa-chevron-right"></i></span>
+                <span>Управление</span>
+            </div>
+            
+            <h1 class="date-title" style="margin-bottom: 16px;">Управление кинотеатром</h1>
+            <p style="margin-bottom: 32px;">Добавление фильмов и сеансов</p>
+
+            <div class="admin-panel">
+                <div class="admin-title">
+                    <i class="fas fa-plus-circle" style="color: #ff6b6b;"></i>
+                    Добавить фильм
+                </div>
+                <button id="add-film-btn" class="btn" style="width: auto; padding: 14px 32px;">
+                    <i class="fas fa-plus"></i> Добавить новый фильм
+                </button>
+                <p style="margin-top: 12px;">При добавлении откроется форма для заполнения информации о фильме, включая описание и постер.</p>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-title">
+                    <i class="fas fa-ticket-alt" style="color: #ff6b6b;"></i>
+                    Создать сеанс
+                </div>
+                <select id="session-film-select" class="input-field"></select>
+                <input type="date" id="session-date" class="input-field">
+                <input type="time" id="session-time" class="input-field" value="19:00">
+                <select id="session-hall-select" class="input-field">
+                    <option value="1">Зал 1 · Стандарт (42 места)</option>
+                    <option value="2">Зал 2 · VIP (24 места)</option>
+                    <option value="3">Зал 3 · IMAX (56 места)</option>
+                </select>
+                <input type="number" id="session-price" class="input-field" placeholder="Цена билета (₽)" value="450">
+                <button id="add-session-btn" class="btn" style="width: auto; padding: 14px 32px;">
+                    <i class="fas fa-plus"></i> Создать сеанс
+                </button>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-title">
+                    <i class="fas fa-list"></i>
+                    Список фильмов
+                </div>
+                <div id="admin-films-list"></div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-title">
+                    <i class="fas fa-list"></i>
+                    Список сеансов
+                </div>
+                <div id="admin-sessions-list"></div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-title">
+                    <i class="fas fa-rotate" style="color: #ff6b6b;"></i>
+                    Сброс данных
+                </div>
+                <button id="reset-data-btn" class="btn-secondary">
+                    <i class="fas fa-undo-alt"></i> Восстановить демо-данные
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div>Курсовая работа «Разработка ПО: Кинотеатры»</div>
+        <div>Киноман © 2026</div> 
+    </div>
+
+    <!-- Модалка выбора мест -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-close" id="close-modal">✕</div>
+            
+            <div class="modal-film-info">
+                <div class="modal-film-title" id="modal-film-title">Название фильма</div>
+                <div class="modal-session-details">
+                    <span><i class="fas fa-chair"></i> <span id="modal-hall-name">Зал 1</span></span>
+                    <span><i class="fas fa-calendar"></i> <span id="modal-date">13 февраля</span></span>
+                    <span><i class="fas fa-clock"></i> <span id="modal-time">19:00</span></span>
+                    <span><i class="fas fa-tag"></i> <span id="modal-price">450 ₽</span></span>
+                </div>
+            </div>
+
+            <div class="hall-scheme">
+                <div class="screen">ЭКРАН</div>
+                <div id="seats-container" class="seats-grid"></div>
+            </div>
+
+            <div class="booking-panel">
+                <div class="booking-info">
+                    <span class="selected-info">
+                        <i class="fas fa-check-circle" style="color: #10b981;"></i> 
+                        Выбрано мест: <span id="selected-count">0</span>
+                    </span>
+                    <div class="total-price">
+                        <span id="total-amount">0</span> ₽
+                        <span>к оплате</span>
+                    </div>
+                </div>
+                <button id="book-seats-btn" class="btn">
+                    <i class="fas fa-ticket-alt"></i> Забронировать
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка информации о фильме -->
+    <div id="film-info-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-close" id="close-film-modal">✕</div>
+            
+            <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                <div style="flex: 0 0 300px;">
+                    <img id="film-modal-poster" src="" alt="Постер" style="width: 100%; border-radius: 16px; border: 1px solid #2f3540;">
+                </div>
+                <div style="flex: 1;">
+                    <h2 id="film-modal-title" style="font-size: 28px; font-weight: 800; margin-bottom: 16px;"></h2>
+                    
+                    <div style="display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <div style="padding: 8px 16px; border-radius: 40px; display: flex; align-items: center; gap: 8px;" id="film-modal-rating">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div style="padding: 8px 16px; border-radius: 40px; display: flex; align-items: center; gap: 8px;" id="film-modal-duration">
+                            <i class="far fa-clock" style="color: #ff6b6b;"></i>
+                        </div>
+                        <div style="padding: 8px 16px; border-radius: 40px; display: flex; align-items: center; gap: 8px;" id="film-modal-genre">
+                            <i class="fas fa-tag" style="color: #ff6b6b;"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 10px;">Описание</h3>
+                    <p id="film-modal-description" style="line-height: 1.7; font-size: 15px; margin-bottom: 24px;"></p>
+                    
+                    <button class="btn" onclick="document.getElementById('film-info-modal').classList.remove('active')" style="width: auto; padding: 12px 32px;">
+                        <i class="fas fa-check"></i> Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка добавления/редактирования фильма (для админа) -->
+    <div id="edit-film-modal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-close" id="close-edit-modal">✕</div>
+            
+            <div class="admin-title" id="edit-film-modal-title">
+                <i class="fas fa-plus-circle" style="color: #ff6b6b;"></i>
+                Добавить фильм
+            </div>
+            
+            <input type="text" id="edit-film-title" class="input-field" placeholder="Название фильма">
+            <input type="number" id="edit-film-duration" class="input-field" placeholder="Длительность (минут)">
+            
+            <select id="edit-film-genre" class="input-field">
+                <option value="🎬 Боевик">🎬 Боевик</option>
+                <option value="🤣 Комедия">🤣 Комедия</option>
+                <option value="🎭 Драма">🎭 Драма</option>
+                <option value="👽 Фантастика">👽 Фантастика</option>
+                <option value="😱 Ужасы">😱 Ужасы</option>
+            </select>
+            
+            <input type="number" id="edit-film-rating" class="input-field" placeholder="Рейтинг (0-10)" step="0.1" min="0" max="10">
+            
+            <textarea id="edit-film-description" class="input-field" placeholder="Описание фильма" rows="5" style="resize: vertical;"></textarea>
+            
+            <div style="margin-bottom: 16px;">
+                <label for="edit-film-poster-upload" class="btn-secondary" style="display: inline-block;">
+                    <i class="fas fa-upload"></i> Загрузить постер
+                </label>
+                <input type="file" id="edit-film-poster-upload" class="file-input" accept="image/*">
+                <span id="edit-upload-filename" style="margin-left: 12px;">Файл не выбран</span>
+            </div>
+            
+            <div style="display: flex; gap: 12px;">
+                <button id="save-film-btn" class="btn" style="width: auto; padding: 14px 32px;">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+                <button class="btn-secondary" onclick="document.getElementById('edit-film-modal').classList.remove('active'); App.posterDataUrl = null; App.currentEditingFilm = null;">
+                    Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка входа/регистрации -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-content">
+            <div class="auth-close" id="close-auth">✕</div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-auth-tab="login">Вход</div>
+                <div class="auth-tab" data-auth-tab="register">Регистрация</div>
+            </div>
+
+            <!-- Форма входа -->
+            <div id="login-form" class="auth-form active">
+                <div class="auth-title">Добро пожаловать!</div>
+                <input type="text" id="login-username" class="auth-input" placeholder="Логин" value="admin">
+                <input type="password" id="login-password" class="auth-input" placeholder="Пароль" value="admin123">
+                <button id="login-btn" class="auth-btn">Войти</button>
+                <div class="auth-hint">
+                    <p><strong>Тестовые аккаунты:</strong></p>
+                    <p>Админ: admin / admin123</p>
+                    <p>Пользователь: user / user123</p>
+                </div>
+            </div>
+
+            <!-- Форма регистрации -->
+            <div id="register-form" class="auth-form">
+                <div class="auth-title">Создать аккаунт</div>
+                <input type="text" id="register-name" class="auth-input" placeholder="Ваше имя">
+                <input type="text" id="register-username" class="auth-input" placeholder="Логин">
+                <input type="password" id="register-password" class="auth-input" placeholder="Пароль">
+                <button id="register-btn" class="auth-btn">Зарегистрироваться</button>
+                <div class="auth-hint">
+                    <p>После регистрации вы сможете бронировать места</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Функция переключения темы
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('kinoman_theme') || 'dark';
+            document.body.classList.remove('dark', 'light');
+            document.body.classList.add(savedTheme);
+            
+            const themeToggle = document.getElementById('theme-toggle');
+            const icon = themeToggle.querySelector('i');
+            
+            if (savedTheme === 'dark') {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.body.classList.contains('dark');
+                if (isDark) {
+                    document.body.classList.remove('dark');
+                    document.body.classList.add('light');
+                    localStorage.setItem('kinoman_theme', 'light');
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    document.body.classList.remove('light');
+                    document.body.classList.add('dark');
+                    localStorage.setItem('kinoman_theme', 'dark');
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
